@@ -1,7 +1,8 @@
 # Mythikcal food data
 
 Product databases used by the Mythikcal calorie tracker for **offline barcode scanning**: the app looks
-barcodes up on the phone, so scans work without signal and the barcode never leaves the phone.
+barcodes up on the phone, so scans work without signal. Only a barcode that isn't in these files is
+checked online with Open Food Facts.
 
 **Contains data from [Open Food Facts](https://openfoodfacts.org), available under the
 [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).** These files are
