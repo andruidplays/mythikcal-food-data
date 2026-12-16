@@ -12,19 +12,24 @@ Open Food Facts does not endorse this project.
 
 ## Files (see Releases)
 
-| File | With nutrition values | Known by name only | What's in it |
-|---|---|---|---|
-| `barcodes-core-2026-12-12-v2.db` | 307,309 | 67,344 | Built into the app: every product sold in Romania or Moldova, Lidl and Profi own brands from every country, and European products scanned at least 3 times on Open Food Facts |
-| `barcodes-world-2026-12-12-v2.db` | 3,233,023 | 1,235,057 | Optional download in the app: every product on Open Food Facts |
+| File | Products | What's in it |
+|---|---|---|
+| `barcodes-core-2026-12-12-v3.db` | 393,281 | Built into the app: every product sold in Eastern Europe and the Balkans, Lidl and Profi own brands from every country, and European products scanned at least 3 times on Open Food Facts |
+| `barcodes-europe-2026-12-12-v3.db` | 2,160,711 | Optional download in the app: products sold in Europe |
+| `barcodes-north-america-2026-12-12-v3.db` | 845,573 | Optional download in the app: products sold in US & Canada |
+| `barcodes-latin-america-2026-12-12-v3.db` | 108,069 | Optional download in the app: products sold in Latin America & Caribbean |
+| `barcodes-asia-2026-12-12-v3.db` | 141,660 | Optional download in the app: products sold in Asia |
+| `barcodes-africa-middle-east-2026-12-12-v3.db` | 96,420 | Optional download in the app: products sold in Africa & Middle East |
+| `barcodes-oceania-2026-12-12-v3.db` | 116,279 | Optional download in the app: products sold in Australia & Pacific |
+| `barcodes-world-2026-12-12-v3.db` | 3,233,023 | Optional download in the app: every product on Open Food Facts |
 
-"With nutrition values" means a name, energy, protein, carbohydrate and fat that pass the checks below.
-"Known by name only" are products Open Food Facts has without usable values yet; the app recognises them
-and asks for the nutrition label once. Older releases (without `-v2`) have the first layout, without
-the `incomplete` table.
+Every product has a name, energy, protein, carbohydrate and fat that pass the checks below. Products
+without usable values are left out. A product sold in several regions is in each of their files; which
+country is in which file is in `regions.mjs`. Older releases have an earlier layout.
 
-Both are SQLite 3 files with the same layout: table `p` (one row per barcode), view `products`
+All are SQLite 3 files with the same layout: table `p` (one row per barcode), view `products`
 (normal units, per 100 g or per 100 ml), FTS5 index `p_fts` on name and brand, table `incomplete`
-(barcode, name, brand and pack size of products without usable values), and table `meta` (source
+(empty since `-v3`), and table `meta` (source
 export date, licence, scope, units). `gtin` is the barcode as a number with leading zeros
 removed. Open Food Facts' text form is that number padded to 13 digits, keeping only the last 8 when it
 starts with 00000.
@@ -34,10 +39,10 @@ starts with 00000.
 From the Open Food Facts nightly CSV export (`en.openfoodfacts.org.products.csv.gz`):
 
 - products were selected as described above;
-- rows with no usable name were removed; rows with missing or impossible values went to `incomplete`
-  without their values, and energy was checked against protein, carbohydrate and fat;
+- rows with no usable name were removed; so were rows with missing or impossible values;
+  energy was checked against protein, carbohydrate and fat;
 - kcal was taken from kJ where that fitted the macros better;
 - values were rounded (0.1 g; salt 0.01 g; whole kcal), and text was shortened.
 
 No images are included. The build scripts are attached to each release (`build-barcodes.mjs`,
-`gtin.mjs`). The export date is in each file's `meta` table.
+`gtin.mjs`, `regions.mjs`). The export date is in each file's `meta` table.
